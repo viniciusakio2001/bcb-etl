@@ -4,7 +4,7 @@ from datetime import date
 url_base = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados'
 def gerar_intervalo(anos_inicio: int = 2000, anos_intervalo: int =1, anos_fim:int = date.today().year) -> tuple:
     """
-    essa funcao tem como objetivo percorrer de ano em ano ate o periodo atual
+    objetivo: percorrer de ano em ano ate o periodo atual
 
     args:
     -ano_inicio: periodo inicial (definido o valor padrao valor de 2000)
@@ -20,7 +20,16 @@ def gerar_intervalo(anos_inicio: int = 2000, anos_intervalo: int =1, anos_fim:in
         lista.append(i)
     return lista
 
-def return_datas(anos):
+def return_datas(anos: list) -> list[dict]:
+    """
+    objetivo: traz as data em um dicionario com DataInicial e Data Final
+
+    args:
+    -ano: recebe de uma lista os anos e itera sobre todos os anos
+
+    retorna:
+    retorna um dicionario com data inicial e data final e so considera ate a data atual
+    """
     hoje = date.today()
     data_dict = []
     for ano in anos:
@@ -32,7 +41,17 @@ def return_datas(anos):
     return data_dict
 
 
-def get_api(data_dict, codigo:int = 432):
+def get_api(data_dict: list[dict], codigo:int = 432)-> json:
+    """
+    objetivo: obter o retorno da api utilizando um for percorrendo a cada ano desde 2000 pois a api nos limita 10 anos de intervalo
+
+    args:
+    data_dict: recebe uma lista de dicionarios das datas inicial e datas finais
+    codigo: codigo do selic, default 432 que e a meta selic
+
+    returns:
+    retorna a api com a data e o valor, e  caso no periodo nao tenha dado ele retorna que no periodo nao tinha resposta
+    """
     retorno_json = []
 
     for data in data_dict:
