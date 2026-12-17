@@ -41,7 +41,7 @@ def return_datas(anos: list) -> list[dict]:
     return data_dict
 
 
-def get_api(data_dict: list[dict], codigo:int = 432)-> json:
+def get_api(data_dict: list[dict], codigo:int = 432)-> list:
     """
     objetivo: obter o retorno da api utilizando um for percorrendo a cada ano desde 2000 pois a api nos limita 10 anos de intervalo
 
@@ -70,14 +70,3 @@ def get_api(data_dict: list[dict], codigo:int = 432)-> json:
 
         retorno_json.extend(dados)   
     return retorno_json
-
-anos= gerar_intervalo()
-janelas= return_datas(anos)
-registros = get_api(janelas)
-print(f"anos:{len(anos)}")
-print(f"Janelas: {len(janelas)}")
-print(f"registros: {len(registros)}")
-
-data_unicas = {registro['data'] for registro in registros}
-print(f"datas unicas: {len(data_unicas)}")
-print(f"Valores vazios: {sum(1 for registro in registros if not registro['valor'].strip())}")
