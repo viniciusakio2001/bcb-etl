@@ -66,6 +66,7 @@ def get_api(data_dict: list[dict], codigo:int = 432)-> list:
             raise ValueError(
                 f"Resposta nao e json para o periodo: {data}"
                 f"Inicio do corpo: {response.text[:300]}"
+                f"{url}"
             ) from None
 
         retorno_json.extend(dados)   
